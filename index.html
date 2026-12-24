@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Make a JPEG smaller than the size a form allows. The photo stays in the browser.">
+  <title>Fit under: get a photo below a size limit</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Fit under</h1>
+    <noscript><p class="bad">This page needs JavaScript.</p></noscript>
+    <form id="form" autocomplete="off">
+      <p class="sentence">
+        <label for="limit">My photo has to be under</label>
+        <span class="amount">
+          <input type="text" id="limit" inputmode="decimal" value="200" maxlength="12" aria-describedby="units">
+          <select id="unit" aria-label="KB or MB"><option>KB</option><option>MB</option></select>
+        </span>
+      </p>
+      <div id="frame" class="frame">
+        <label for="file">Choose the photo, or drop it on this page</label>
+        <input type="file" id="file" accept="image/*">
+      </div>
+      <p id="units" class="hint">1 KB is counted here as 1,000 bytes and 1 MB as 1,000,000, so the result also passes a site that counts 1,024.</p>
+    </form>
+    <p id="status" role="status"></p>
+    <section id="result" aria-label="Before and after" hidden>
+      <table>
+        <thead><tr><td></td><th scope="col">Size</th><th scope="col">Pixels</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Yours</th><td id="before-size"></td><td id="before-pixels"></td></tr>
+          <tr id="after-row" hidden><th scope="row">New JPEG</th><td id="after-size"></td><td id="after-pixels"></td></tr>
+        </tbody>
+      </table>
+      <p class="actions">
+        <a id="save" class="button" hidden>Download the JPEG</a>
+        <a id="keep" class="other" hidden>Download your original</a>
+      </p>
+      <img id="preview" alt="The new JPEG" hidden>
+    </section>
+  </main>
+  <footer>The photo is handled on this device and is not sent anywhere.</footer>
+</body>
+</html>
